@@ -1,0 +1,74 @@
+
+{
+    "plan1": {
+        "name": "素泊まり",
+        "price": 5500,
+        "roomType": "シングル",
+        "capacity": "1",
+        "type":"free"
+    },
+    "plan2": {
+        "name": "出張ビジネスプラン",
+        "price": 7500,
+        "roomType": "シングル",
+        "capacity": "1",
+        "type":"free"
+
+    },
+    "plan3": {
+        "name": "エステ・マッサージプラン",
+        "price": 9000,
+        "roomType": "部屋指定なし",
+        "capacity": "1",
+        "type":"free"
+    },
+    "plan4": {
+        "name": "貸し切り露天風呂プラン",
+        "price": 9000,
+        "roomType": "部屋指定なし",
+        "capacity": "1",
+        "type":"free"
+    },
+    "plan5": {
+        "name": "カップル限定プラン",
+        "price": 8000,
+        "roomType": "プレミアムツイン",
+        "capacity": "2",
+        "type":"free"
+    },
+    "plan6": {
+        "name": "テーマパーク優待プラン",
+        "price": 10000,
+        "roomType": "部屋指定なし",
+        "capacity": "1",
+        "type":"free"
+    },
+    "plan7":{
+        "name": "お得な特典付きプラン",
+        "price": 7000,
+        "roomType": "スタンダードツイン",
+        "capacity": "1",
+        "type":"free"
+    },
+    "plan8":{
+        "name": "ディナー付きプラン",
+        "price": 8500,
+        "roomType": "部屋指定なし",
+        "capacity": "1",
+        "type":"normal"
+    },
+    "plan9":{
+        "name": "お得なプラン",
+        "price": 6000,
+        "roomType": "部屋指定なし",
+        "capacity": "1",
+        "type":"normal"
+    },
+    "plan10":{
+        "name": "プレミアムプラン",
+        "price": 10000,
+        "roomType": "プレミアムツイン",
+        "capacity": "2",
+        "type":"premium"
+    }
+}
