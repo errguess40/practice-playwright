@@ -23,71 +23,71 @@ export class SignupPage extends BasePage {
 
   private constructor(page: Page) {
     super(page);
-    this.emailMessage = page.locator('//*[@id=\"signup-form\"]/div[1]/div');
-    this.passwordMessage = page.locator('//*[@id=\"signup-form\"]/div[2]/div');
-    this.passwordConfirmationMessage = page.locator('//*[@id=\"signup-form\"]/div[3]/div');
-    this.usernameMessage = page.locator('//*[@id=\"signup-form\"]/div[4]/div');
-    this.telMessage = page.locator('//*[@id=\"signup-form\"]/div[6]/div');
-    this.birthdayMessage = page.locator('//*[@id=\"signup-form\"]/div[8]/div');
+    this.emailMessage = page.locator('#email ~ .invalid-feedback');
+    this.passwordMessage = page.locator('#password ~ .invalid-feedback');
+    this.passwordConfirmationMessage = page.locator('#password-confirmation ~ .invalid-feedback');
+    this.usernameMessage = page.locator('#username ~ .invalid-feedback');
+    this.telMessage = page.locator('#tel ~ .invalid-feedback');
+    this.birthdayMessage = page.locator('#birthday ~ .invalid-feedback');
   }
 
-  public async fillEmail(email: string){
-    await this.page.fill('#email',email);
+  public async fillEmail(email: string) {
+    await this.page.locator('#email').fill(email);
   }
 
-  public async fillPassword(password: string){
-    await this.page.fill('#password',password);
+  public async fillPassword(password: string) {
+    await this.page.locator('#password').fill(password);
   }
 
-  public async fillPasswordConfirmation(password: string){
-    await this.page.fill('#password-confirmation',password);
+  public async fillPasswordConfirmation(password: string) {
+    await this.page.locator('#password-confirmation').fill(password);
   }
 
-  public async fillUsername(username: string){
-    await this.page.fill('#username',username);
+  public async fillUsername(username: string) {
+    await this.page.locator('#username').fill(username);
   }
 
-  public async checkRankPremium(){
-    await this.page.check('#rank-premium');
+  public async checkRankPremium() {
+    await this.page.locator('#rank-premium').check();
   }
 
-  public async checkRankNormal(){
-    await this.page.check('#rank-normal');
+  public async checkRankNormal() {
+    await this.page.locator('#rank-normal').check();
   }
 
-  public async fillAddress(address: string){
-    await this.page.fill('#address',address);
+  public async fillAddress(address: string) {
+    await this.page.locator('#address').fill(address);
   }
 
-  public async fillTel(tel: string){
-    await this.page.fill('#tel',tel);
+  public async fillTel(tel: string) {
+    await this.page.locator('#tel').fill(tel);
   }
 
-  public async selectGenderNotAnswered(){
+  public async selectGenderNotAnswered() {
     await this.page.locator('#gender').selectOption('0');
   }
 
-  public async selectGenderMale(){
+  public async selectGenderMale() {
     await this.page.locator('#gender').selectOption('1');
   }
 
-  public async selectGenderFemale(){
+  public async selectGenderFemale() {
     await this.page.locator('#gender').selectOption('2');
   }
 
-  public async selectGenderOthers(){
+  public async selectGenderOthers() {
     await this.page.locator('#gender').selectOption('9');
   }
 
-  public async fillBirthday(birthday: string){
-    await this.page.fill('#birthday',birthday);
+  public async fillBirthday(birthday: string) {
+    await this.page.locator('#birthday').fill(birthday);
   }
 
-  public async checkNotification(){
-    await this.page.check('#notification');
+  public async checkNotification() {
+    await this.page.locator('#notification').check();
   }
 
-  public async clickSubmitButton(){
+  public async clickSubmitButton() {
     await this.page.getByRole('button', { name: '登録' }).click();
   }
 }

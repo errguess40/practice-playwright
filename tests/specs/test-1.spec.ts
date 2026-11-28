@@ -5,8 +5,7 @@ import * as messageData from '../testdata/messageData.json';
 
 test.beforeEach(async ({ page, homePage }) => {
   // ホーム画面に遷移する
-  await page.goto('/ja/index.html');
-  await expect(page).toHaveURL(/index.html/);
+  await homePage.open();
   // ログイン画面に遷移する
   await homePage.navigateToLogin();
   await expect(page).toHaveURL(/login.html/);

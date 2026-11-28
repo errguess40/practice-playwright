@@ -1,5 +1,5 @@
 // pages/HomePage.ts
-import { Page, Locator } from '@playwright/test';
+import { Page, Locator, expect } from '@playwright/test';
 import { BasePage } from './BasePage';
 
 export class HomePage extends BasePage {
@@ -10,5 +10,11 @@ export class HomePage extends BasePage {
 
   private constructor(page: Page) {
     super(page);
+  }
+
+  // ホーム画面を開き、表示されたことを確認する
+  public async open() {
+    await this.page.goto('/ja/index.html');
+    await expect(this.page).toHaveURL(/index.html/);
   }
 }

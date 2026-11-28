@@ -16,42 +16,42 @@ export class ReservePage extends BasePage {
 
   private constructor(page: Page) {
     super(page);
-    this.dateMessage = page.locator('//*[@id=\"reserve-form\"]/div/div[1]/div[1]/div');
-    this.termMessage = page.locator('//*[@id=\"reserve-form\"]/div/div[1]/div[2]/div/div[2]');
-    this.headCountMessage = page.locator('//*[@id=\"reserve-form\"]/div/div[1]/div[3]/div/div[2]');
-    this.usernameMessage = page.locator('//*[@id=\"reserve-form\"]/div/div[1]/div[7]/div');
+    this.dateMessage = page.locator('#date ~ .invalid-feedback');
+    this.termMessage = page.locator('#term ~ .invalid-feedback');
+    this.headCountMessage = page.locator('#head-count ~ .invalid-feedback');
+    this.usernameMessage = page.locator('#username ~ .invalid-feedback');
   }
 
-  public async fillDate(date: string){
+  public async fillDate(date: string) {
     await this.page.locator('#date').clear();
-    await this.page.fill('#date',date);
+    await this.page.locator('#date').fill(date);
   }
 
-  public async fillTerm(term: string){
+  public async fillTerm(term: string) {
     await this.page.locator('#term').clear();
-    await this.page.fill('#term',term);
+    await this.page.locator('#term').fill(term);
   }
 
-  public async fillHeadCount(headCount: string){
+  public async fillHeadCount(headCount: string) {
     await this.page.locator('#head-count').clear();
-    await this.page.fill('#head-count',headCount);
+    await this.page.locator('#head-count').fill(headCount);
   }
 
-  public async checkAddBreakfast(){
+  public async checkAddBreakfast() {
     await this.page.locator('#breakfast').check();
   }
 
-  public async checkAddEarlyCheckIn(){
+  public async checkAddEarlyCheckIn() {
     await this.page.locator('#early-check-in').check();
   }
 
-  public async checkAddSightSeeing(){
+  public async checkAddSightSeeing() {
     await this.page.locator('#sightseeing').check();
   }
 
-  public async fillUsername(username: string){
+  public async fillUsername(username: string) {
     await this.page.locator('#username').clear();
-    await this.page.fill('#username',username);
+    await this.page.locator('#username').fill(username);
   }
 
   public async selectContactDecline() {
@@ -66,12 +66,12 @@ export class ReservePage extends BasePage {
     await this.page.locator('#contact').selectOption('tel');
   }
 
-  public async fillComment(comment: string){
+  public async fillComment(comment: string) {
     await this.page.locator('#comment').clear();
-    await this.page.fill('#comment',comment);
+    await this.page.locator('#comment').fill(comment);
   }
 
-  public async clickSubmitButton(){
+  public async clickSubmitButton() {
     await this.page.locator('#submit-button').click();
   }
 }

@@ -3,7 +3,7 @@ import { Page, Locator } from '@playwright/test';
 import { BasePage } from './BasePage';
 
 export class ConfirmPage extends BasePage {
- 
+
   public static async initialize(page: Page): Promise<ConfirmPage> {
     return new ConfirmPage(page);
   }

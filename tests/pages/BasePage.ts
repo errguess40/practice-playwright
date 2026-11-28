@@ -9,7 +9,7 @@ export class BasePage {
   }
 
   public async navigateToHome() {
-    await this.page.getByRole('link', { name: 'ホーム' }).click() ;
+    await this.page.getByRole('link', { name: 'ホーム' }).click();
   }
 
   public async navigateToPlans() {

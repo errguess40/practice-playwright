@@ -1,12 +1,27 @@
 import { test, expect } from '../fixtures/pages.ts';
+import type { PlanPage } from '../pages/PlanPage.ts';
 import * as userData from '../testdata/userData.json';
 import * as planData from '../testdata/planData.json';
 
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ homePage }) => {
   // ホーム画面に遷移する
-  await page.goto('/ja/index.html');
-  await expect(page).toHaveURL(/index.html/);
+  await homePage.open();
 });
+
+// 指定した種別のプランが一覧に正しく表示されていることを確認する
+async function verifyPlans(planPage: PlanPage, types: string[]) {
+  const expectedPlans = Object.values(planData).filter((plan) => types.includes(plan.type));
+  for (const plan of expectedPlans) {
+    // プラン名の検証
+    await expect(planPage.getPlanName(plan.name)).toHaveText(plan.name);
+    // 価格の検証
+    await expect(planPage.getPlanPrice(plan.name)).toHaveText(`大人1名${plan.price.toLocaleString()}円`);
+    // 定員の検証
+    await expect(planPage.getPlanCapacity(plan.name)).toHaveText(`${plan.capacity}名様から`);
+    // 客室タイプの検証
+    await expect(planPage.getPlanRoomType(plan.name, plan.roomType)).toHaveText(plan.roomType);
+  }
+}
 
 test.describe('宿泊プラン一覧の確認', () => {
   test('宿泊プラン一覧_未ログイン', async ({ page, homePage, planPage }) => {
@@ -14,26 +29,7 @@ test.describe('宿泊プラン一覧の確認', () => {
     await homePage.navigateToPlans();
     await expect(page).toHaveURL(/plans.html/);
     // 各プランの詳細を確認する
-    for (const [planId, expectedPlan] of Object.entries(planData)) {
-      if (expectedPlan.type == 'free') {
-        // プラン名の検証
-        const nameLocator = planPage.getPlanName(expectedPlan.name);
-        const actualName = await nameLocator.innerText();
-        expect(actualName.trim()).toBe(expectedPlan.name);
-        // 価格の検証
-        const priceLocator = planPage.getPlanPrice(expectedPlan.name);
-        const actualPrice = await priceLocator.innerText();
-        expect(actualPrice.trim()).toBe(`大人1名${expectedPlan.price.toLocaleString()}円`);
-        // 定員の検証
-        const capacityLocator = planPage.getPlanCapacity(expectedPlan.name);
-        const actualCapacity = await capacityLocator.innerText();
-        expect(actualCapacity.trim()).toBe(expectedPlan.capacity + '名様から');
-        // 客室タイプの検証
-        const roomTypeLocator = planPage.getPlanRoomType(expectedPlan.name, expectedPlan.roomType);
-        const actualRoomType = await roomTypeLocator.innerText();
-        expect(actualRoomType.trim()).toBe(expectedPlan.roomType);
-      }
-    }
+    await verifyPlans(planPage, ['free']);
   });
 
   test('宿泊プラン一覧_プレミアム会員', async ({ page, homePage, loginPage, planPage }) => {
@@ -48,26 +44,7 @@ test.describe('宿泊プラン一覧の確認', () => {
     await homePage.navigateToPlans();
     await expect(page).toHaveURL(/plans.html/);
     // 各プランの詳細を確認する
-    for (const [planId, expectedPlan] of Object.entries(planData)) {
-      if (expectedPlan.type == 'free' || expectedPlan.type == 'normal' || expectedPlan.type == 'premium') {
-        // プラン名の検証
-        const nameLocator = planPage.getPlanName(expectedPlan.name);
-        const actualName = await nameLocator.innerText();
-        expect(actualName.trim()).toBe(expectedPlan.name);
-        // 価格の検証
-        const priceLocator = planPage.getPlanPrice(expectedPlan.name);
-        const actualPrice = await priceLocator.innerText();
-        expect(actualPrice.trim()).toBe(`大人1名${expectedPlan.price.toLocaleString()}円`);
-        // 定員の検証
-        const capacityLocator = planPage.getPlanCapacity(expectedPlan.name);
-        const actualCapacity = await capacityLocator.innerText();
-        expect(actualCapacity.trim()).toBe(expectedPlan.capacity + '名様から');
-        // 客室タイプの検証
-        const roomTypeLocator = planPage.getPlanRoomType(expectedPlan.name, expectedPlan.roomType);
-        const actualRoomType = await roomTypeLocator.innerText();
-        expect(actualRoomType.trim()).toBe(expectedPlan.roomType);
-      }
-    }
+    await verifyPlans(planPage, ['free', 'normal', 'premium']);
   });
 
   test('宿泊プラン一覧_一般会員', async ({ page, homePage, loginPage, planPage }) => {
@@ -82,25 +59,6 @@ test.describe('宿泊プラン一覧の確認', () => {
     await homePage.navigateToPlans();
     await expect(page).toHaveURL(/plans.html/);
     // 各プランの詳細を確認する
-    for (const [planId, expectedPlan] of Object.entries(planData)) {
-      if (expectedPlan.type == 'free' || expectedPlan.type == 'normal') {
-        // プラン名の検証
-        const nameLocator = planPage.getPlanName(expectedPlan.name);
-        const actualName = await nameLocator.innerText();
-        expect(actualName.trim()).toBe(expectedPlan.name);
-        // 価格の検証
-        const priceLocator = planPage.getPlanPrice(expectedPlan.name);
-        const actualPrice = await priceLocator.innerText();
-        expect(actualPrice.trim()).toBe(`大人1名${expectedPlan.price.toLocaleString()}円`);
-        // 定員の検証
-        const capacityLocator = planPage.getPlanCapacity(expectedPlan.name);
-        const actualCapacity = await capacityLocator.innerText();
-        expect(actualCapacity.trim()).toBe(expectedPlan.capacity + '名様から');
-        // 客室タイプの検証
-        const roomTypeLocator = planPage.getPlanRoomType(expectedPlan.name, expectedPlan.roomType);
-        const actualRoomType = await roomTypeLocator.innerText();
-        expect(actualRoomType.trim()).toBe(expectedPlan.roomType);
-      }
-    }
+    await verifyPlans(planPage, ['free', 'normal']);
   });
 });

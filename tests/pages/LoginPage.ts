@@ -16,20 +16,20 @@ export class LoginPage extends BasePage {
     this.passwordMessage = page.locator('#password-message');
   }
 
-  public async fillEmail(email: string){
-    await this.page.fill('#email',email);
+  public async fillEmail(email: string) {
+    await this.page.locator('#email').fill(email);
   }
 
-  public async fillPassword(password: string){
-    await this.page.fill('#password',password);
+  public async fillPassword(password: string) {
+    await this.page.locator('#password').fill(password);
   }
 
-  public async clickLoginButton(){
-    await this.page.click('#login-button');
+  public async clickLoginButton() {
+    await this.page.locator('#login-button').click();
   }
 
   // メールアドレス・パスワードを入力してログインボタンをクリックする
-  public async login(email: string, password: string){
+  public async login(email: string, password: string) {
     await this.fillEmail(email);
     await this.fillPassword(password);
     await this.clickLoginButton();
