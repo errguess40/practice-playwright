@@ -14,7 +14,7 @@ test.beforeEach(async ({ page }) => {
   loginPage = await LoginPage.initialize(page);
   myPage = await MyPage.initialize(page);
   // ホーム画面に遷移する
-  await page.goto('https://hotel-example-site.takeyaqa.dev/ja/index.html');
+  await page.goto('/ja/index.html');
   await expect(page).toHaveURL(/index.html/);
   // ログイン画面に遷移する
   await homePage.navigateToLogin();
