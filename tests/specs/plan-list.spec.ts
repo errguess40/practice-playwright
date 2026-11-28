@@ -34,13 +34,8 @@ test.describe('宿泊プラン一覧の確認', () => {
   });
 
   test('宿泊プラン一覧_プレミアム会員', async ({ page, homePage, loginPage, planPage }) => {
-    // ログイン画面に遷移する
-    await homePage.navigateToLogin();
-    await expect(page).toHaveURL(/login.html/);
-    // ログインID（メールアドレス）、パスワードを入力してログインする
-    await loginPage.login(userData.user3.email, userData.user3.password);
-    // マイページが表示される
-    await expect(page).toHaveURL(/mypage.html/);
+    // ログイン画面からログインし、マイページが表示されることを確認する
+    await loginPage.loginAs(userData.user3.email, userData.user3.password);
     // 宿泊プラン一覧画面に遷移する
     await homePage.navigateToPlans();
     await expect(page).toHaveURL(/plans.html/);
@@ -49,13 +44,8 @@ test.describe('宿泊プラン一覧の確認', () => {
   });
 
   test('宿泊プラン一覧_一般会員', async ({ page, homePage, loginPage, planPage }) => {
-    // ログイン画面に遷移する
-    await homePage.navigateToLogin();
-    await expect(page).toHaveURL(/login.html/);
-    // ログインID（メールアドレス）、パスワードを入力してログインする
-    await loginPage.login(userData.user2.email, userData.user2.password);
-    // マイページが表示される
-    await expect(page).toHaveURL(/mypage.html/);
+    // ログイン画面からログインし、マイページが表示されることを確認する
+    await loginPage.loginAs(userData.user2.email, userData.user2.password);
     // 宿泊プラン一覧画面に遷移する
     await homePage.navigateToPlans();
     await expect(page).toHaveURL(/plans.html/);

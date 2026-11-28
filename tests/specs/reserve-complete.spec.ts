@@ -9,14 +9,9 @@ test.beforeEach(async ({ homePage }) => {
   await homePage.open();
 });
 
-test('宿泊予約完了_プレミアムプラン', async ({ page, homePage, loginPage, planPage }) => {
-  // ログイン画面に遷移する
-  await homePage.navigateToLogin();
-  await expect(page).toHaveURL(/login.html/);
-  // ログインID（メールアドレス）、パスワードを入力してログインする
-  await loginPage.login(userData.user3.email, userData.user3.password);
-  // マイページが表示される
-  await expect(page).toHaveURL(/mypage.html/);
+test('宿泊予約完了_プレミアムプラン', async ({ page, loginPage, planPage }) => {
+  // ログイン画面からログインし、マイページが表示されることを確認する
+  await loginPage.loginAs(userData.user3.email, userData.user3.password);
   // 宿泊プラン画面に遷移する
   await loginPage.navigateToPlans();
   await expect(page).toHaveURL(/plans.html/);
