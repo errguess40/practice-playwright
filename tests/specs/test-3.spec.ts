@@ -3,10 +3,9 @@ import { test, expect } from '../fixtures/pages.ts';
 import { ReservePage } from '../pages/ReservePage.ts';
 import * as messageData from '../testdata/messageData.json';
 
-test.beforeEach(async ({ page, loginPage }) => {
+test.beforeEach(async ({ page, homePage, loginPage }) => {
   // ホーム画面に遷移する
-  await page.goto('/ja/index.html');
-  await expect(page).toHaveURL(/index.html/);
+  await homePage.open();
   // 宿泊プラン画面に遷移する
   await loginPage.navigateToPlans();
   await expect(page).toHaveURL(/plans.html/);

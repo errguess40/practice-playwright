@@ -6,8 +6,7 @@ let signupPage: SignupPage;
 
 test.beforeEach(async ({ page, homePage }) => {
   // ホーム画面に遷移する
-  await page.goto('/ja/index.html');
-  await expect(page).toHaveURL(/index.html/);
+  await homePage.open();
   // 会員登録画面に遷移する
   await homePage.navigateToSignup();
   await expect(page).toHaveURL(/signup.html/);

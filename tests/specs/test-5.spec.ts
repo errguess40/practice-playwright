@@ -2,10 +2,9 @@ import { test, expect } from '../fixtures/pages.ts';
 import * as userData from '../testdata/userData.json';
 import * as planData from '../testdata/planData.json';
 
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ homePage }) => {
   // ホーム画面に遷移する
-  await page.goto('/ja/index.html');
-  await expect(page).toHaveURL(/index.html/);
+  await homePage.open();
 });
 
 test.describe('宿泊プラン一覧の確認', () => {
