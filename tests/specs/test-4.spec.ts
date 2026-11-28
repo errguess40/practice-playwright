@@ -51,7 +51,7 @@ test.describe('会員登録成功', () => {
     await signupPage.fillTel(signupData.requiredOnly.input.tel);
     await signupPage.selectGenderNotAnswered();
     await signupPage.fillBirthday(signupData.requiredOnly.input.birthday);
-    //await signupPage.checkNotification();
+    // お知らせを受け取る はチェックしない（必須項目ではないため）
     await signupPage.clickSubmitButton();
     // マイページが表示される
     await expect(page).toHaveURL(/mypage.html/);

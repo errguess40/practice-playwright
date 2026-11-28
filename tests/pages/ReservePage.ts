@@ -22,36 +22,36 @@ export class ReservePage extends BasePage {
     this.usernameMessage = page.locator('#username ~ .invalid-feedback');
   }
 
-  public async fillDate(date: string){
+  public async fillDate(date: string) {
     await this.page.locator('#date').clear();
-    await this.page.fill('#date',date);
+    await this.page.locator('#date').fill(date);
   }
 
-  public async fillTerm(term: string){
+  public async fillTerm(term: string) {
     await this.page.locator('#term').clear();
-    await this.page.fill('#term',term);
+    await this.page.locator('#term').fill(term);
   }
 
-  public async fillHeadCount(headCount: string){
+  public async fillHeadCount(headCount: string) {
     await this.page.locator('#head-count').clear();
-    await this.page.fill('#head-count',headCount);
+    await this.page.locator('#head-count').fill(headCount);
   }
 
-  public async checkAddBreakfast(){
+  public async checkAddBreakfast() {
     await this.page.locator('#breakfast').check();
   }
 
-  public async checkAddEarlyCheckIn(){
+  public async checkAddEarlyCheckIn() {
     await this.page.locator('#early-check-in').check();
   }
 
-  public async checkAddSightSeeing(){
+  public async checkAddSightSeeing() {
     await this.page.locator('#sightseeing').check();
   }
 
-  public async fillUsername(username: string){
+  public async fillUsername(username: string) {
     await this.page.locator('#username').clear();
-    await this.page.fill('#username',username);
+    await this.page.locator('#username').fill(username);
   }
 
   public async selectContactDecline() {
@@ -66,12 +66,12 @@ export class ReservePage extends BasePage {
     await this.page.locator('#contact').selectOption('tel');
   }
 
-  public async fillComment(comment: string){
+  public async fillComment(comment: string) {
     await this.page.locator('#comment').clear();
-    await this.page.fill('#comment',comment);
+    await this.page.locator('#comment').fill(comment);
   }
 
-  public async clickSubmitButton(){
+  public async clickSubmitButton() {
     await this.page.locator('#submit-button').click();
   }
 }
