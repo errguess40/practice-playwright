@@ -59,7 +59,7 @@ test.describe('ログイン認証失敗', () => {
   });
 
   test('ログイン認証失敗_メールアドレスのフォーマットエラー', async ({ page }) => {
-    // 認証情報を未入力でログインボタンをクリックする
+    // フォーマットが不正なメールアドレスでログインボタンをクリックする
     await loginPage.login(userData.user6.email, userData.user6.password);
     // エラーメッセージを確認する
     await expect(loginPage.emailMessage).toBeVisible();

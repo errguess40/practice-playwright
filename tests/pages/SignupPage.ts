@@ -47,7 +47,7 @@ export class SignupPage extends BasePage {
     await this.page.fill('#username',username);
   }
 
-  public async checkRankPremiun(){
+  public async checkRankPremium(){
     await this.page.check('#rank-premium');
   }
 

@@ -33,7 +33,7 @@ test.describe('会員登録成功', () => {
     await signupPage.fillPassword('qwert123');
     await signupPage.fillPasswordConfirmation('qwert123');
     await signupPage.fillUsername('山田太郎');
-    await signupPage.checkRankPremiun();
+    await signupPage.checkRankPremium();
     await signupPage.fillAddress('東京都千代田区千代田');
     await signupPage.fillTel('01133335555');
     await signupPage.selectGenderMale();

@@ -1,4 +1,4 @@
-// test-2.spec.ts
+// test-3.spec.ts
 import { test, expect } from '@playwright/test';
 import { HomePage } from '../pages/HomePage.ts';
 import { LoginPage } from '../pages/LoginPage.ts';

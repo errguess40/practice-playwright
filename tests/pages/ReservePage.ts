@@ -1,4 +1,4 @@
-// pages/ReservationFormPage.ts
+// pages/ReservePage.ts
 import { Page, Locator, expect } from '@playwright/test';
 import { BasePage } from './BasePage';
 
