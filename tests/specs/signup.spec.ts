@@ -25,7 +25,7 @@ test.describe('会員登録成功', () => {
     await signupPage.checkRankPremium();
     await signupPage.fillAddress(signupData.allFields.input.address);
     await signupPage.fillTel(signupData.allFields.input.tel);
-    await signupPage.selectGenderMale();
+    await signupPage.selectGender('male');
     await signupPage.fillBirthday(signupData.allFields.input.birthday);
     await signupPage.checkNotification();
     await signupPage.clickSubmitButton();
@@ -50,7 +50,7 @@ test.describe('会員登録成功', () => {
     await signupPage.checkRankNormal();
     await signupPage.fillAddress(signupData.requiredOnly.input.address);
     await signupPage.fillTel(signupData.requiredOnly.input.tel);
-    await signupPage.selectGenderNotAnswered();
+    await signupPage.selectGender('notAnswered');
     await signupPage.fillBirthday(signupData.requiredOnly.input.birthday);
     // お知らせを受け取る はチェックしない（必須項目ではないため）
     await signupPage.clickSubmitButton();

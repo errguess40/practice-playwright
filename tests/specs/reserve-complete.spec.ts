@@ -21,7 +21,7 @@ test('宿泊予約完了_プレミアムプラン', async ({ page, loginPage, pl
   await expect(plan).toHaveURL(/reserve.html/);
   // 予約内容を登録する（必須入力のみ）
   await reservePage.fillUsername('山田太郎');
-  await reservePage.selectContactDecline();
+  await reservePage.selectContact('no');
   await reservePage.clickSubmitButton();
   // 宿泊予約確認画面に遷移する
   const confirmPage = await ConfirmPage.initialize(plan);
