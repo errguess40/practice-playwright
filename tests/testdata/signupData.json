@@ -1,0 +1,42 @@
+{
+  "allFields": {
+    "input": {
+      "email": "test@example.com",
+      "password": "qwert123",
+      "userName": "山田太郎",
+      "address": "東京都千代田区千代田",
+      "tel": "01133335555",
+      "birthday": "1990-10-18"
+    },
+    "expected": {
+      "email": "test@example.com",
+      "userName": "山田太郎",
+      "rank": "プレミアム会員",
+      "address": "東京都千代田区千代田",
+      "tel": "01133335555",
+      "gender": "男性",
+      "birthday": "1990年10月18日",
+      "notification": "受け取る"
+    }
+  },
+  "requiredOnly": {
+    "input": {
+      "email": "test@example.com",
+      "password": "qwert123",
+      "userName": "佐藤花子",
+      "address": "",
+      "tel": "",
+      "birthday": ""
+    },
+    "expected": {
+      "email": "test@example.com",
+      "userName": "佐藤花子",
+      "rank": "一般会員",
+      "address": "未登録",
+      "tel": "未登録",
+      "gender": "未登録",
+      "birthday": "未登録",
+      "notification": "受け取らない"
+    }
+  }
+}

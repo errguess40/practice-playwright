@@ -1,6 +1,7 @@
 import { test, expect } from '../fixtures/pages.ts';
 import { SignupPage } from '../pages/SignupPage.ts';
 import * as messageData from '../testdata/messageData.json';
+import * as signupData from '../testdata/signupData.json';
 
 let signupPage: SignupPage;
 
@@ -16,52 +17,52 @@ test.beforeEach(async ({ page, homePage }) => {
 test.describe('会員登録成功', () => {
   test('会員登録成功_全項目入力', async ({ page, myPage }) => {
     // 会員登録する
-    await signupPage.fillEmail('test@example.com');
-    await signupPage.fillPassword('qwert123');
-    await signupPage.fillPasswordConfirmation('qwert123');
-    await signupPage.fillUsername('山田太郎');
+    await signupPage.fillEmail(signupData.allFields.input.email);
+    await signupPage.fillPassword(signupData.allFields.input.password);
+    await signupPage.fillPasswordConfirmation(signupData.allFields.input.password);
+    await signupPage.fillUsername(signupData.allFields.input.userName);
     await signupPage.checkRankPremium();
-    await signupPage.fillAddress('東京都千代田区千代田');
-    await signupPage.fillTel('01133335555');
+    await signupPage.fillAddress(signupData.allFields.input.address);
+    await signupPage.fillTel(signupData.allFields.input.tel);
     await signupPage.selectGenderMale();
-    await signupPage.fillBirthday('1990-10-18');
+    await signupPage.fillBirthday(signupData.allFields.input.birthday);
     await signupPage.checkNotification();
     await signupPage.clickSubmitButton();
     // マイページが表示される
     await expect(page).toHaveURL(/mypage.html/);
-    await expect(myPage.email).toContainText('test@example.com');
-    await expect(myPage.userName).toContainText('山田太郎');
-    await expect(myPage.rank).toContainText('プレミアム会員');
-    await expect(myPage.address).toContainText('東京都千代田区千代田');
-    await expect(myPage.tel).toContainText('01133335555');
-    await expect(myPage.gender).toContainText('男性');
-    await expect(myPage.birthday).toContainText('1990年10月18日');
-    await expect(myPage.notification).toContainText('受け取る');
+    await expect(myPage.email).toContainText(signupData.allFields.expected.email);
+    await expect(myPage.userName).toContainText(signupData.allFields.expected.userName);
+    await expect(myPage.rank).toContainText(signupData.allFields.expected.rank);
+    await expect(myPage.address).toContainText(signupData.allFields.expected.address);
+    await expect(myPage.tel).toContainText(signupData.allFields.expected.tel);
+    await expect(myPage.gender).toContainText(signupData.allFields.expected.gender);
+    await expect(myPage.birthday).toContainText(signupData.allFields.expected.birthday);
+    await expect(myPage.notification).toContainText(signupData.allFields.expected.notification);
   });
 
   test('会員登録成功_必須項目のみ入力', async ({ page, myPage }) => {
     // 会員登録する
-    await signupPage.fillEmail('test@example.com');
-    await signupPage.fillPassword('qwert123');
-    await signupPage.fillPasswordConfirmation('qwert123');
-    await signupPage.fillUsername('佐藤花子');
+    await signupPage.fillEmail(signupData.requiredOnly.input.email);
+    await signupPage.fillPassword(signupData.requiredOnly.input.password);
+    await signupPage.fillPasswordConfirmation(signupData.requiredOnly.input.password);
+    await signupPage.fillUsername(signupData.requiredOnly.input.userName);
     await signupPage.checkRankNormal();
-    await signupPage.fillAddress('');
-    await signupPage.fillTel('');
+    await signupPage.fillAddress(signupData.requiredOnly.input.address);
+    await signupPage.fillTel(signupData.requiredOnly.input.tel);
     await signupPage.selectGenderNotAnswered();
-    await signupPage.fillBirthday('');
+    await signupPage.fillBirthday(signupData.requiredOnly.input.birthday);
     //await signupPage.checkNotification();
     await signupPage.clickSubmitButton();
     // マイページが表示される
     await expect(page).toHaveURL(/mypage.html/);
-    await expect(myPage.email).toContainText('test@example.com');
-    await expect(myPage.userName).toContainText('佐藤花子');
-    await expect(myPage.rank).toContainText('一般会員');
-    await expect(myPage.address).toContainText('未登録');
-    await expect(myPage.tel).toContainText('未登録');
-    await expect(myPage.gender).toContainText('未登録');
-    await expect(myPage.birthday).toContainText('未登録');
-    await expect(myPage.notification).toContainText('受け取らない');
+    await expect(myPage.email).toContainText(signupData.requiredOnly.expected.email);
+    await expect(myPage.userName).toContainText(signupData.requiredOnly.expected.userName);
+    await expect(myPage.rank).toContainText(signupData.requiredOnly.expected.rank);
+    await expect(myPage.address).toContainText(signupData.requiredOnly.expected.address);
+    await expect(myPage.tel).toContainText(signupData.requiredOnly.expected.tel);
+    await expect(myPage.gender).toContainText(signupData.requiredOnly.expected.gender);
+    await expect(myPage.birthday).toContainText(signupData.requiredOnly.expected.birthday);
+    await expect(myPage.notification).toContainText(signupData.requiredOnly.expected.notification);
   });
 });
 
