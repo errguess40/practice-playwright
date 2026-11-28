@@ -3,6 +3,7 @@ import { HomePage } from '../pages/HomePage.ts';
 import { LoginPage } from '../pages/LoginPage.ts';
 import { MyPage } from '../pages/MyPage.ts';
 import { SignupPage } from '../pages/SignupPage.ts';
+import * as messageData from '../testdata/messageData.json';
 
 let homePage: HomePage;
 let loginPage: LoginPage;
@@ -84,13 +85,13 @@ test.describe('会員登録エラー', () => {
     await signupPage.clickSubmitButton();
     // エラーメッセージを確認する
     await expect(signupPage.emailMessage).toBeVisible();
-    await expect(signupPage.emailMessage).toContainText('このフィールドを入力してください。');
+    await expect(signupPage.emailMessage).toContainText(messageData.required);
     await expect(signupPage.passwordMessage).toBeVisible();
-    await expect(signupPage.passwordMessage).toContainText('このフィールドを入力してください。');
+    await expect(signupPage.passwordMessage).toContainText(messageData.required);
     await expect(signupPage.passwordConfirmationMessage).toBeVisible();
-    await expect(signupPage.passwordConfirmationMessage).toContainText('このフィールドを入力してください。');
+    await expect(signupPage.passwordConfirmationMessage).toContainText(messageData.required);
     await expect(signupPage.usernameMessage).toBeVisible();
-    await expect(signupPage.usernameMessage).toContainText('このフィールドを入力してください。');
+    await expect(signupPage.usernameMessage).toContainText(messageData.required);
   });
 
   test('会員登録エラー_メールアドレスのフォーマットエラー', async ({ page }) => {
@@ -99,7 +100,7 @@ test.describe('会員登録エラー', () => {
     await signupPage.clickSubmitButton();
     // エラーメッセージを確認する
     await expect(signupPage.emailMessage).toBeVisible();
-    await expect(signupPage.emailMessage).toContainText('メールアドレスを入力してください。');
+    await expect(signupPage.emailMessage).toContainText(messageData.invalidEmail);
   });
 
   test('会員登録エラー_登録済みメールアドレス', async ({ page }) => {
@@ -108,7 +109,7 @@ test.describe('会員登録エラー', () => {
     await signupPage.clickSubmitButton();
     // エラーメッセージを確認する
     await expect(signupPage.emailMessage).toBeVisible();
-    await expect(signupPage.emailMessage).toContainText('このメールアドレスはすでに登録済みです。');
+    await expect(signupPage.emailMessage).toContainText(messageData.emailAlreadyRegistered);
   });
 
   test('会員登録エラー_電話番号のフォーマットエラー', async ({ page }) => {
@@ -117,7 +118,7 @@ test.describe('会員登録エラー', () => {
     await signupPage.clickSubmitButton();
     // エラーメッセージを確認する
     await expect(signupPage.telMessage).toBeVisible();
-    await expect(signupPage.telMessage).toContainText('指定されている形式で入力してください。');
+    await expect(signupPage.telMessage).toContainText(messageData.invalidFormat);
   });
 
   test('会員登録エラー_パスワードのフォーマットエラー', async ({ page }) => {
@@ -127,9 +128,9 @@ test.describe('会員登録エラー', () => {
     await signupPage.clickSubmitButton();
     // エラーメッセージを確認する
     await expect(signupPage.passwordMessage).toBeVisible();
-    await expect(signupPage.passwordMessage).toContainText('8文字以上で入力してください。');
+    await expect(signupPage.passwordMessage).toContainText(messageData.passwordTooShort);
     await expect(signupPage.passwordConfirmationMessage).toBeVisible();
-    await expect(signupPage.passwordConfirmationMessage).toContainText('8文字以上で入力してください。');
+    await expect(signupPage.passwordConfirmationMessage).toContainText(messageData.passwordTooShort);
   });
 
   test('会員登録エラー_パスワードが一致しない', async ({ page }) => {
@@ -139,6 +140,6 @@ test.describe('会員登録エラー', () => {
     await signupPage.clickSubmitButton();
     // エラーメッセージを確認する
     await expect(signupPage.passwordConfirmationMessage).toBeVisible();
-    await expect(signupPage.passwordConfirmationMessage).toContainText('入力されたパスワードと一致しません。');
+    await expect(signupPage.passwordConfirmationMessage).toContainText(messageData.passwordMismatch);
   });
 });

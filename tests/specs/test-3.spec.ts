@@ -5,6 +5,7 @@ import { LoginPage } from '../pages/LoginPage.ts';
 import { MyPage } from '../pages/MyPage.ts';
 import { PlanPage } from '../pages/PlanPage.ts';
 import { ReservePage } from '../pages/ReservePage.ts';
+import * as messageData from '../testdata/messageData.json';
 
 let homePage: HomePage;
 let loginPage: LoginPage;
@@ -42,13 +43,13 @@ test.describe('宿泊予約エラー', () => {
     await reservePage.clickSubmitButton();
     // エラーメッセージを確認する
     await expect(reservePage.dateMessage).toBeVisible();
-    await expect(reservePage.dateMessage).toContainText('このフィールドを入力してください。');
+    await expect(reservePage.dateMessage).toContainText(messageData.required);
     await expect(reservePage.termMessage).toBeVisible();
-    await expect(reservePage.termMessage).toContainText('このフィールドを入力してください。');
+    await expect(reservePage.termMessage).toContainText(messageData.required);
     await expect(reservePage.headCountMessage).toBeVisible();
-    await expect(reservePage.headCountMessage).toContainText('このフィールドを入力してください。');
+    await expect(reservePage.headCountMessage).toContainText(messageData.required);
     await expect(reservePage.usernameMessage).toBeVisible();
-    await expect(reservePage.usernameMessage).toContainText('このフィールドを入力してください。');
+    await expect(reservePage.usernameMessage).toContainText(messageData.required);
   });
 
   test('宿泊予約エラー_宿泊数のフォーマットエラー', async ({ page }) => {
@@ -61,13 +62,13 @@ test.describe('宿泊予約エラー', () => {
     await reservePage.fillTerm('0');
     await reservePage.clickSubmitButton();
     await expect(reservePage.termMessage).toBeVisible();
-    await expect(reservePage.termMessage).toContainText('1以上の値を入力してください。');
+    await expect(reservePage.termMessage).toContainText(messageData.minValue1);
     // 予約内容を登録する
     await reservePage.fillTerm('');
     await reservePage.fillTerm('10');
     await reservePage.clickSubmitButton();
     await expect(reservePage.termMessage).toBeVisible();
-    await expect(reservePage.termMessage).toContainText('9以下の値を入力してください。');
+    await expect(reservePage.termMessage).toContainText(messageData.maxValue9);
   });
 
   test('宿泊予約エラー_人数のフォーマットエラー（シングルプラン）', async ({ page }) => {
@@ -80,13 +81,13 @@ test.describe('宿泊予約エラー', () => {
     await reservePage.fillHeadCount('0');
     await reservePage.clickSubmitButton();
     await expect(reservePage.headCountMessage).toBeVisible();
-    await expect(reservePage.headCountMessage).toContainText('1以上の値を入力してください。');
+    await expect(reservePage.headCountMessage).toContainText(messageData.minValue1);
     // 予約内容を登録する
     await reservePage.fillHeadCount('');
     await reservePage.fillHeadCount('3');
     await reservePage.clickSubmitButton();
     await expect(reservePage.headCountMessage).toBeVisible();
-    await expect(reservePage.headCountMessage).toContainText('2以下の値を入力してください。');
+    await expect(reservePage.headCountMessage).toContainText(messageData.maxValue2);
   });
 
   test('宿泊予約エラー_宿泊日のフォーマットエラー', async ({ page }) => {
@@ -99,12 +100,12 @@ test.describe('宿泊予約エラー', () => {
     await reservePage.fillDate('2000/01/01');
     await reservePage.clickSubmitButton();
     await expect(reservePage.dateMessage).toBeVisible();
-    await expect(reservePage.dateMessage).toContainText('翌日以降の日付を入力してください。');
+    await expect(reservePage.dateMessage).toContainText(messageData.dateTomorrowOrLater);
     // 予約内容を登録する
     await reservePage.fillDate('');
     await reservePage.fillDate('2100/01/01');
     await reservePage.clickSubmitButton();
     await expect(reservePage.dateMessage).toBeVisible();
-    await expect(reservePage.dateMessage).toContainText('3ヶ月以内の日付を入力してください。');
+    await expect(reservePage.dateMessage).toContainText(messageData.dateWithin3Months);
   });
 });

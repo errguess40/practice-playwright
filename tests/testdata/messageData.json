@@ -1,0 +1,14 @@
+{
+  "required": "このフィールドを入力してください。",
+  "invalidCredentials": "メールアドレスまたはパスワードが違います。",
+  "invalidEmail": "メールアドレスを入力してください。",
+  "emailAlreadyRegistered": "このメールアドレスはすでに登録済みです。",
+  "invalidFormat": "指定されている形式で入力してください。",
+  "passwordTooShort": "8文字以上で入力してください。",
+  "passwordMismatch": "入力されたパスワードと一致しません。",
+  "minValue1": "1以上の値を入力してください。",
+  "maxValue9": "9以下の値を入力してください。",
+  "maxValue2": "2以下の値を入力してください。",
+  "dateTomorrowOrLater": "翌日以降の日付を入力してください。",
+  "dateWithin3Months": "3ヶ月以内の日付を入力してください。"
+}

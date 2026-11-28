@@ -43,11 +43,11 @@
     "birthday": "1992年8月31日",
     "notification": "受け取る"
   },
-  "user5": {
+  "invalidUser": {
     "email": "xxxx@example.com",
     "password": "xxxxx"
   },
-  "user6": {
+  "invalidEmailFormatUser": {
     "email": "xxxx.example.com",
     "password": "xxxxx"
   }
