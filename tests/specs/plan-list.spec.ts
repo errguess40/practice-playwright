@@ -1,3 +1,4 @@
+// plan-list.spec.ts
 import { test, expect } from '../fixtures/pages.ts';
 import type { PlanPage } from '../pages/PlanPage.ts';
 import * as userData from '../testdata/userData.json';

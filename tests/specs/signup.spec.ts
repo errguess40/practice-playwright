@@ -1,3 +1,4 @@
+// signup.spec.ts
 import { test, expect } from '../fixtures/pages.ts';
 import { SignupPage } from '../pages/SignupPage.ts';
 import * as messageData from '../testdata/messageData.json';

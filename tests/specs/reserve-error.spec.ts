@@ -1,4 +1,4 @@
-// test-3.spec.ts
+// reserve-error.spec.ts
 import { test, expect } from '../fixtures/pages.ts';
 import { ReservePage } from '../pages/ReservePage.ts';
 import * as messageData from '../testdata/messageData.json';

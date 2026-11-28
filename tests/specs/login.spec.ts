@@ -1,4 +1,4 @@
-// test-1.spec.ts
+// login.spec.ts
 import { test, expect } from '../fixtures/pages.ts';
 import * as userData from '../testdata/userData.json';
 import * as messageData from '../testdata/messageData.json';

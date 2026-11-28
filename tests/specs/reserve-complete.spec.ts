@@ -1,4 +1,4 @@
-// test-2.spec.ts
+// reserve-complete.spec.ts
 import { test, expect } from '../fixtures/pages.ts';
 import { ReservePage } from '../pages/ReservePage.ts';
 import { ConfirmPage } from '../pages/ConfirmPage.ts';
