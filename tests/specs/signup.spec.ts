@@ -11,7 +11,7 @@ test.beforeEach(async ({ page, homePage }) => {
   await homePage.open();
   // 会員登録画面に遷移する
   await homePage.navigateToSignup();
-  await expect(page).toHaveURL(/signup.html/);
+  await expect(page).toHaveURL(/signup\.html/);
   signupPage = await SignupPage.initialize(page);
 });
 
@@ -30,7 +30,7 @@ test.describe('会員登録成功', () => {
     await signupPage.checkNotification();
     await signupPage.clickSubmitButton();
     // マイページが表示される
-    await expect(page).toHaveURL(/mypage.html/);
+    await expect(page).toHaveURL(/mypage\.html/);
     await expect(myPage.email).toContainText(signupData.allFields.expected.email);
     await expect(myPage.userName).toContainText(signupData.allFields.expected.userName);
     await expect(myPage.rank).toContainText(signupData.allFields.expected.rank);
@@ -55,7 +55,7 @@ test.describe('会員登録成功', () => {
     // お知らせを受け取る はチェックしない（必須項目ではないため）
     await signupPage.clickSubmitButton();
     // マイページが表示される
-    await expect(page).toHaveURL(/mypage.html/);
+    await expect(page).toHaveURL(/mypage\.html/);
     await expect(myPage.email).toContainText(signupData.requiredOnly.expected.email);
     await expect(myPage.userName).toContainText(signupData.requiredOnly.expected.userName);
     await expect(myPage.rank).toContainText(signupData.requiredOnly.expected.rank);

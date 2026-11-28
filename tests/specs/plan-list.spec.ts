@@ -28,7 +28,7 @@ test.describe('宿泊プラン一覧の確認', () => {
   test('宿泊プラン一覧_未ログイン', async ({ page, homePage, planPage }) => {
     // 宿泊プラン一覧画面に遷移する
     await homePage.navigateToPlans();
-    await expect(page).toHaveURL(/plans.html/);
+    await expect(page).toHaveURL(/plans\.html/);
     // 各プランの詳細を確認する
     await verifyPlans(planPage, ['free']);
   });
@@ -38,7 +38,7 @@ test.describe('宿泊プラン一覧の確認', () => {
     await loginPage.loginAs(userData.user3.email, userData.user3.password);
     // 宿泊プラン一覧画面に遷移する
     await homePage.navigateToPlans();
-    await expect(page).toHaveURL(/plans.html/);
+    await expect(page).toHaveURL(/plans\.html/);
     // 各プランの詳細を確認する
     await verifyPlans(planPage, ['free', 'normal', 'premium']);
   });
@@ -48,7 +48,7 @@ test.describe('宿泊プラン一覧の確認', () => {
     await loginPage.loginAs(userData.user2.email, userData.user2.password);
     // 宿泊プラン一覧画面に遷移する
     await homePage.navigateToPlans();
-    await expect(page).toHaveURL(/plans.html/);
+    await expect(page).toHaveURL(/plans\.html/);
     // 各プランの詳細を確認する
     await verifyPlans(planPage, ['free', 'normal']);
   });

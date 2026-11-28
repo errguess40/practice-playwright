@@ -8,7 +8,7 @@ test.beforeEach(async ({ page, homePage }) => {
   await homePage.open();
   // ログイン画面に遷移する
   await homePage.navigateToLogin();
-  await expect(page).toHaveURL(/login.html/);
+  await expect(page).toHaveURL(/login\.html/);
 });
 
 // 登録済みユーザ（テスト名の番号順）
@@ -20,7 +20,7 @@ test.describe('ログイン認証成功', () => {
       // ログインID（メールアドレス）、パスワードを入力してログインする
       await loginPage.login(user.email, user.password);
       // マイページが表示される
-      await expect(page).toHaveURL(/mypage.html/);
+      await expect(page).toHaveURL(/mypage\.html/);
       await expect(myPage.email).toContainText(user.email);
       await expect(myPage.userName).toContainText(user.userName);
       await expect(myPage.rank).toContainText(user.rank);

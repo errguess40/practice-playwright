@@ -15,6 +15,6 @@ export class HomePage extends BasePage {
   // ホーム画面を開き、表示されたことを確認する
   public async open() {
     await this.page.goto('/ja/index.html');
-    await expect(this.page).toHaveURL(/index.html/);
+    await expect(this.page).toHaveURL(/index\.html/);
   }
 }

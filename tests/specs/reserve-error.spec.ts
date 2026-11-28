@@ -10,11 +10,11 @@ test.beforeEach(async ({ page, homePage, loginPage, planPage }) => {
   await homePage.open();
   // 宿泊プラン画面に遷移する
   await loginPage.navigateToPlans();
-  await expect(page).toHaveURL(/plans.html/);
+  await expect(page).toHaveURL(/plans\.html/);
   // 宿泊プランを選択して予約フォームに遷移する
   const plan = await planPage.navigateToReserve('素泊まり');
   reservePage = await ReservePage.initialize(plan);
-  await expect(plan).toHaveURL(/reserve.html/);
+  await expect(plan).toHaveURL(/reserve\.html/);
 });
 
 test.describe('宿泊予約エラー', () => {

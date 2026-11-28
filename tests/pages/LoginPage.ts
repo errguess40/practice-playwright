@@ -38,8 +38,8 @@ export class LoginPage extends BasePage {
   // ログイン画面に遷移してログインし、マイページが表示されたことを確認する
   public async loginAs(email: string, password: string) {
     await this.navigateToLogin();
-    await expect(this.page).toHaveURL(/login.html/);
+    await expect(this.page).toHaveURL(/login\.html/);
     await this.login(email, password);
-    await expect(this.page).toHaveURL(/mypage.html/);
+    await expect(this.page).toHaveURL(/mypage\.html/);
   }
 }
