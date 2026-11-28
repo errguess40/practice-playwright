@@ -16,10 +16,10 @@ export class ReservePage extends BasePage {
 
   private constructor(page: Page) {
     super(page);
-    this.dateMessage = page.locator('//*[@id=\"reserve-form\"]/div/div[1]/div[1]/div');
-    this.termMessage = page.locator('//*[@id=\"reserve-form\"]/div/div[1]/div[2]/div/div[2]');
-    this.headCountMessage = page.locator('//*[@id=\"reserve-form\"]/div/div[1]/div[3]/div/div[2]');
-    this.usernameMessage = page.locator('//*[@id=\"reserve-form\"]/div/div[1]/div[7]/div');
+    this.dateMessage = page.locator('#date ~ .invalid-feedback');
+    this.termMessage = page.locator('#term ~ .invalid-feedback');
+    this.headCountMessage = page.locator('#head-count ~ .invalid-feedback');
+    this.usernameMessage = page.locator('#username ~ .invalid-feedback');
   }
 
   public async fillDate(date: string){

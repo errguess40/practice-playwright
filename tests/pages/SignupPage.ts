@@ -23,12 +23,12 @@ export class SignupPage extends BasePage {
 
   private constructor(page: Page) {
     super(page);
-    this.emailMessage = page.locator('//*[@id=\"signup-form\"]/div[1]/div');
-    this.passwordMessage = page.locator('//*[@id=\"signup-form\"]/div[2]/div');
-    this.passwordConfirmationMessage = page.locator('//*[@id=\"signup-form\"]/div[3]/div');
-    this.usernameMessage = page.locator('//*[@id=\"signup-form\"]/div[4]/div');
-    this.telMessage = page.locator('//*[@id=\"signup-form\"]/div[6]/div');
-    this.birthdayMessage = page.locator('//*[@id=\"signup-form\"]/div[8]/div');
+    this.emailMessage = page.locator('#email ~ .invalid-feedback');
+    this.passwordMessage = page.locator('#password ~ .invalid-feedback');
+    this.passwordConfirmationMessage = page.locator('#password-confirmation ~ .invalid-feedback');
+    this.usernameMessage = page.locator('#username ~ .invalid-feedback');
+    this.telMessage = page.locator('#tel ~ .invalid-feedback');
+    this.birthdayMessage = page.locator('#birthday ~ .invalid-feedback');
   }
 
   public async fillEmail(email: string){
