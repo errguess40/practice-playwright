@@ -1,10 +1,12 @@
 // pages/ReservationFormPage.ts
-import { Page, Locator } from '@playwright/test';
+import { Page, Locator, expect } from '@playwright/test';
 import { BasePage } from './BasePage';
 
 export class ReservePage extends BasePage {
 
   public static async initialize(page: Page): Promise<ReservePage> {
+    // 予約ページの初期値設定（非同期）が完了するまで待つ
+    await expect(page.locator('#submit-button')).toBeEnabled();
     return new ReservePage(page);
   }
 

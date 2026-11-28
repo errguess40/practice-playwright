@@ -41,7 +41,7 @@ test.describe('宿泊予約エラー', () => {
     await reservePage.fillUsername('');
     await reservePage.clickSubmitButton();
     // エラーメッセージを確認する
-    //await expect(await reservePage.getDateMessage()).toBeVisible();
+    await expect(await reservePage.getDateMessage()).toBeVisible();
     await expect(await reservePage.getDateMessage()).toContainText('このフィールドを入力してください。');
     await expect(await reservePage.getTermMessage()).toBeVisible();
     await expect(await reservePage.getTermMessage()).toContainText('このフィールドを入力してください。');
