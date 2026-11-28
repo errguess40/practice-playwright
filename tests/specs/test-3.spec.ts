@@ -1,22 +1,9 @@
 // test-3.spec.ts
-import { test, expect } from '@playwright/test';
-import { HomePage } from '../pages/HomePage.ts';
-import { LoginPage } from '../pages/LoginPage.ts';
-import { MyPage } from '../pages/MyPage.ts';
-import { PlanPage } from '../pages/PlanPage.ts';
+import { test, expect } from '../fixtures/pages.ts';
 import { ReservePage } from '../pages/ReservePage.ts';
 import * as messageData from '../testdata/messageData.json';
 
-let homePage: HomePage;
-let loginPage: LoginPage;
-let myPage: MyPage;
-let planPage: PlanPage;
-
-test.beforeEach(async ({ page }) => {
-  homePage = await HomePage.initialize(page);
-  loginPage = await LoginPage.initialize(page);
-  myPage = await MyPage.initialize(page);
-  planPage = await PlanPage.initialize(page);
+test.beforeEach(async ({ page, loginPage }) => {
   // ホーム画面に遷移する
   await page.goto('/ja/index.html');
   await expect(page).toHaveURL(/index.html/);
@@ -26,7 +13,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test.describe('宿泊予約エラー', () => {
-  test('宿泊予約エラー_必須項目が未入力', async ({ page }) => {
+  test('宿泊予約エラー_必須項目が未入力', async ({ page, planPage }) => {
     // 宿泊プランを選択して予約フォームに遷移する
     const plan = await planPage.navigateToReserve('素泊まり');
     const reservePage = await ReservePage.initialize(plan);
@@ -48,7 +35,7 @@ test.describe('宿泊予約エラー', () => {
     await expect(reservePage.usernameMessage).toContainText(messageData.required);
   });
 
-  test('宿泊予約エラー_宿泊数のフォーマットエラー', async ({ page }) => {
+  test('宿泊予約エラー_宿泊数のフォーマットエラー', async ({ page, planPage }) => {
     // 宿泊プランを選択して予約フォームに遷移する
     const plan = await planPage.navigateToReserve('素泊まり');
     const reservePage = await ReservePage.initialize(plan);
@@ -67,7 +54,7 @@ test.describe('宿泊予約エラー', () => {
     await expect(reservePage.termMessage).toContainText(messageData.maxValue9);
   });
 
-  test('宿泊予約エラー_人数のフォーマットエラー（シングルプラン）', async ({ page }) => {
+  test('宿泊予約エラー_人数のフォーマットエラー（シングルプラン）', async ({ page, planPage }) => {
     // 宿泊プランを選択して予約フォームに遷移する
     const plan = await planPage.navigateToReserve('素泊まり');
     const reservePage = await ReservePage.initialize(plan);
@@ -86,7 +73,7 @@ test.describe('宿泊予約エラー', () => {
     await expect(reservePage.headCountMessage).toContainText(messageData.maxValue2);
   });
 
-  test('宿泊予約エラー_宿泊日のフォーマットエラー', async ({ page }) => {
+  test('宿泊予約エラー_宿泊日のフォーマットエラー', async ({ page, planPage }) => {
     // 宿泊プランを選択して予約フォームに遷移する
     const plan = await planPage.navigateToReserve('素泊まり');
     const reservePage = await ReservePage.initialize(plan);

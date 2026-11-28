@@ -1,29 +1,16 @@
 // test-2.spec.ts
-import { test, expect } from '@playwright/test';
-import { HomePage } from '../pages/HomePage.ts';
-import { LoginPage } from '../pages/LoginPage.ts';
-import { MyPage } from '../pages/MyPage.ts';
-import { PlanPage } from '../pages/PlanPage.ts';
+import { test, expect } from '../fixtures/pages.ts';
 import { ReservePage } from '../pages/ReservePage.ts';
 import { ConfirmPage } from '../pages/ConfirmPage.ts';
 import * as userData from '../testdata/userData.json';
 
-let homePage: HomePage;
-let loginPage: LoginPage;
-let myPage: MyPage;
-let planPage: PlanPage;
-
 test.beforeEach(async ({ page }) => {
-  homePage = await HomePage.initialize(page);
-  loginPage = await LoginPage.initialize(page);
-  myPage = await MyPage.initialize(page);
-  planPage = await PlanPage.initialize(page);
   // ホーム画面に遷移する
   await page.goto('/ja/index.html');
   await expect(page).toHaveURL(/index.html/);
 });
 
-test('宿泊予約完了_プレミアムプラン', async ({ page }) => {
+test('宿泊予約完了_プレミアムプラン', async ({ page, homePage, loginPage, planPage }) => {
   // ログイン画面に遷移する
   await homePage.navigateToLogin();
   await expect(page).toHaveURL(/login.html/);
