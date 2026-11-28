@@ -3,6 +3,10 @@ import { Page, Locator, expect } from '@playwright/test';
 import { BasePage } from './BasePage';
 
 export class ReservePage extends BasePage {
+  public readonly dateMessage: Locator;
+  public readonly termMessage: Locator;
+  public readonly headCountMessage: Locator;
+  public readonly usernameMessage: Locator;
 
   public static async initialize(page: Page): Promise<ReservePage> {
     // 予約ページの初期値設定（非同期）が完了するまで待つ
@@ -12,6 +16,10 @@ export class ReservePage extends BasePage {
 
   private constructor(page: Page) {
     super(page);
+    this.dateMessage = page.locator('//*[@id=\"reserve-form\"]/div/div[1]/div[1]/div');
+    this.termMessage = page.locator('//*[@id=\"reserve-form\"]/div/div[1]/div[2]/div/div[2]');
+    this.headCountMessage = page.locator('//*[@id=\"reserve-form\"]/div/div[1]/div[3]/div/div[2]');
+    this.usernameMessage = page.locator('//*[@id=\"reserve-form\"]/div/div[1]/div[7]/div');
   }
 
   public async fillDate(date: string){
@@ -65,21 +73,5 @@ export class ReservePage extends BasePage {
 
   public async clickSubmitButton(){
     await this.page.locator('#submit-button').click();
-  }
-
-  public async getDateMessage():Promise<Locator>{
-    return this.page.locator('//*[@id=\"reserve-form\"]/div/div[1]/div[1]/div');
-  }
-
-  public async getTermMessage():Promise<Locator>{
-    return this.page.locator('//*[@id=\"reserve-form\"]/div/div[1]/div[2]/div/div[2]');
-  }
-
-  public async getHeadCountMessage():Promise<Locator>{
-    return this.page.locator('//*[@id=\"reserve-form\"]/div/div[1]/div[3]/div/div[2]');
-  }
-
-  public async getUsernameMessage():Promise<Locator>{
-    return this.page.locator('//*[@id=\"reserve-form\"]/div/div[1]/div[7]/div');
   }
 }

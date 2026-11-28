@@ -32,9 +32,7 @@ test('宿泊予約完了_プレミアムプラン', async ({ page }) => {
   await homePage.navigateToLogin();
   await expect(page).toHaveURL(/login.html/);
   // ログインID（メールアドレス）、パスワードを入力してログインする
-  await loginPage.fillEmail(userData.user3.email);
-  await loginPage.fillPassword(userData.user3.password);
-  await loginPage.clickLoginButton();
+  await loginPage.login(userData.user3.email, userData.user3.password);
   // マイページが表示される
   await expect(page).toHaveURL(/mypage.html/);
   // 宿泊プラン画面に遷移する
