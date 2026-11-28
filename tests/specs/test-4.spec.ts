@@ -1,19 +1,10 @@
-import { test, expect } from '@playwright/test';
-import { HomePage } from '../pages/HomePage.ts';
-import { LoginPage } from '../pages/LoginPage.ts';
-import { MyPage } from '../pages/MyPage.ts';
+import { test, expect } from '../fixtures/pages.ts';
 import { SignupPage } from '../pages/SignupPage.ts';
 import * as messageData from '../testdata/messageData.json';
 
-let homePage: HomePage;
-let loginPage: LoginPage;
-let myPage: MyPage;
 let signupPage: SignupPage;
 
-test.beforeEach(async ({ page }) => {
-  homePage = await HomePage.initialize(page);
-  loginPage = await LoginPage.initialize(page);
-  myPage = await MyPage.initialize(page);
+test.beforeEach(async ({ page, homePage }) => {
   // ホーム画面に遷移する
   await page.goto('/ja/index.html');
   await expect(page).toHaveURL(/index.html/);
@@ -24,7 +15,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test.describe('会員登録成功', () => {
-  test('会員登録成功_全項目入力', async ({ page }) => {
+  test('会員登録成功_全項目入力', async ({ page, myPage }) => {
     // 会員登録する
     await signupPage.fillEmail('test@example.com');
     await signupPage.fillPassword('qwert123');
@@ -49,7 +40,7 @@ test.describe('会員登録成功', () => {
     await expect(myPage.notification).toContainText('受け取る');
   });
 
-  test('会員登録成功_必須項目のみ入力', async ({ page }) => {
+  test('会員登録成功_必須項目のみ入力', async ({ page, myPage }) => {
     // 会員登録する
     await signupPage.fillEmail('test@example.com');
     await signupPage.fillPassword('qwert123');

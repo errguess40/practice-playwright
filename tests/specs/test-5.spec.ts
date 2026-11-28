@@ -1,28 +1,15 @@
-import { test, expect } from '@playwright/test';
-import { HomePage } from '../pages/HomePage.ts';
-import { LoginPage } from '../pages/LoginPage.ts';
-import { MyPage } from '../pages/MyPage.ts';
-import { PlanPage } from '../pages/PlanPage.ts';
+import { test, expect } from '../fixtures/pages.ts';
 import * as userData from '../testdata/userData.json';
 import * as planData from '../testdata/planData.json';
 
-let homePage: HomePage;
-let loginPage: LoginPage;
-let myPage: MyPage;
-let planPage: PlanPage;
-
 test.beforeEach(async ({ page }) => {
-  homePage = await HomePage.initialize(page);
-  loginPage = await LoginPage.initialize(page);
-  myPage = await MyPage.initialize(page);
-  planPage = await PlanPage.initialize(page);
   // ホーム画面に遷移する
   await page.goto('/ja/index.html');
   await expect(page).toHaveURL(/index.html/);
 });
 
 test.describe('宿泊プラン一覧の確認', () => {
-  test('宿泊プラン一覧_未ログイン', async ({ page }) => {
+  test('宿泊プラン一覧_未ログイン', async ({ page, homePage, planPage }) => {
     // 宿泊プラン一覧画面に遷移する
     await homePage.navigateToPlans();
     await expect(page).toHaveURL(/plans.html/);
@@ -49,7 +36,7 @@ test.describe('宿泊プラン一覧の確認', () => {
     }
   });
 
-  test('宿泊プラン一覧_プレミアム会員', async ({ page }) => {
+  test('宿泊プラン一覧_プレミアム会員', async ({ page, homePage, loginPage, planPage }) => {
     // ログイン画面に遷移する
     await homePage.navigateToLogin();
     await expect(page).toHaveURL(/login.html/);
@@ -83,7 +70,7 @@ test.describe('宿泊プラン一覧の確認', () => {
     }
   });
 
-  test('宿泊プラン一覧_一般会員', async ({ page }) => {
+  test('宿泊プラン一覧_一般会員', async ({ page, homePage, loginPage, planPage }) => {
     // ログイン画面に遷移する
     await homePage.navigateToLogin();
     await expect(page).toHaveURL(/login.html/);
