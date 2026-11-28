@@ -13,34 +13,34 @@ export class PlanPage extends BasePage {
   }
 
   public async navigateToReserve(planName: string): Promise<Page> {
-    const planContainer = await this.getPlanContainer(planName);
+    const planContainer = this.getPlanContainer(planName);
     const link = planContainer.locator('a').filter({ hasText: /このプランで予約/ });
     const pagePromise = this.page.waitForEvent('popup');
     await link.click();
     return pagePromise;
   }
 
-  public async getPlanName(planName: string):Promise<Locator>{
+  public getPlanName(planName: string): Locator {
     return this.page.locator('h5').filter({ hasText: planName });
   }
 
-  private async getPlanContainer(planName: string):Promise<Locator>{
+  private getPlanContainer(planName: string): Locator {
     const planNameLocator = this.page.locator('h5').filter({ hasText: planName });
     return planNameLocator.locator('..').locator('..');
   }
 
-  public async getPlanPrice(planName: string):Promise<Locator>{
-    const planContainer = await this.getPlanContainer(planName);
+  public getPlanPrice(planName: string): Locator {
+    const planContainer = this.getPlanContainer(planName);
     return planContainer.locator('li').filter({ hasText: /円/ });
   }
 
-  public async getPlanCapacity(planName: string):Promise<Locator>{
-    const planContainer = await this.getPlanContainer(planName);
+  public getPlanCapacity(planName: string): Locator {
+    const planContainer = this.getPlanContainer(planName);
     return planContainer.locator('li').filter({ hasText: /名様/ });
   }
 
-  public async getPlanRoomType(planName: string, roomType: string):Promise<Locator>{
-    const planContainer = await this.getPlanContainer(planName);
+  public getPlanRoomType(planName: string, roomType: string): Locator {
+    const planContainer = this.getPlanContainer(planName);
     return planContainer.locator('li').filter({ hasText: new RegExp(roomType.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))});
   }
 }

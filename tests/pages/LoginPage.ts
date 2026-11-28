@@ -3,6 +3,8 @@ import { Page, Locator } from '@playwright/test';
 import { BasePage } from './BasePage';
 
 export class LoginPage extends BasePage {
+  public readonly emailMessage: Locator;
+  public readonly passwordMessage: Locator;
 
   public static async initialize(page: Page): Promise<LoginPage> {
     return new LoginPage(page);
@@ -10,6 +12,8 @@ export class LoginPage extends BasePage {
 
   private constructor(page: Page) {
     super(page);
+    this.emailMessage = page.locator('#email-message');
+    this.passwordMessage = page.locator('#password-message');
   }
 
   public async fillEmail(email: string){
@@ -24,11 +28,10 @@ export class LoginPage extends BasePage {
     await this.page.click('#login-button');
   }
 
-  public async getEmailMessage():Promise<Locator>{
-    return this.page.locator('#email-message');
-  }
-
-  public async getPasswordMessage():Promise<Locator>{
-    return this.page.locator('#password-message');
+  // メールアドレス・パスワードを入力してログインボタンをクリックする
+  public async login(email: string, password: string){
+    await this.fillEmail(email);
+    await this.fillPassword(password);
+    await this.clickLoginButton();
   }
 }

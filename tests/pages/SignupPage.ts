@@ -3,6 +3,12 @@ import { Page, Locator } from '@playwright/test';
 import { BasePage } from './BasePage';
 
 export class SignupPage extends BasePage {
+  public readonly emailMessage: Locator;
+  public readonly passwordMessage: Locator;
+  public readonly passwordConfirmationMessage: Locator;
+  public readonly usernameMessage: Locator;
+  public readonly telMessage: Locator;
+  public readonly birthdayMessage: Locator;
 
   public static async initialize(page: Page): Promise<SignupPage> {
     // 会員登録フォームの submit イベント（入力チェック）が登録されるまで待つ
@@ -17,6 +23,12 @@ export class SignupPage extends BasePage {
 
   private constructor(page: Page) {
     super(page);
+    this.emailMessage = page.locator('//*[@id=\"signup-form\"]/div[1]/div');
+    this.passwordMessage = page.locator('//*[@id=\"signup-form\"]/div[2]/div');
+    this.passwordConfirmationMessage = page.locator('//*[@id=\"signup-form\"]/div[3]/div');
+    this.usernameMessage = page.locator('//*[@id=\"signup-form\"]/div[4]/div');
+    this.telMessage = page.locator('//*[@id=\"signup-form\"]/div[6]/div');
+    this.birthdayMessage = page.locator('//*[@id=\"signup-form\"]/div[8]/div');
   }
 
   public async fillEmail(email: string){
@@ -77,29 +89,5 @@ export class SignupPage extends BasePage {
 
   public async clickSubmitButton(){
     await this.page.getByRole('button', { name: '登録' }).click();
-  }
-
-  public async getEmailMessage():Promise<Locator>{
-    return this.page.locator('//*[@id=\"signup-form\"]/div[1]/div');
-  }
-
-  public async getPasswordMessage():Promise<Locator>{
-    return this.page.locator('//*[@id=\"signup-form\"]/div[2]/div');
-  }
-
-  public async getPasswordConfirmationMessage():Promise<Locator>{
-    return this.page.locator('//*[@id=\"signup-form\"]/div[3]/div');
-  }
-
-  public async getUsernameMessage():Promise<Locator>{
-    return this.page.locator('//*[@id=\"signup-form\"]/div[4]/div');
-  }
-
-  public async getTelMessage():Promise<Locator>{
-    return this.page.locator('//*[@id=\"signup-form\"]/div[6]/div');
-  }
-
-  public async getBirthdayMessage():Promise<Locator>{
-    return this.page.locator('//*[@id=\"signup-form\"]/div[8]/div');
   }
 }
