@@ -23,17 +23,14 @@ export class ReservePage extends BasePage {
   }
 
   public async fillDate(date: string) {
-    await this.page.locator('#date').clear();
     await this.page.locator('#date').fill(date);
   }
 
   public async fillTerm(term: string) {
-    await this.page.locator('#term').clear();
     await this.page.locator('#term').fill(term);
   }
 
   public async fillHeadCount(headCount: string) {
-    await this.page.locator('#head-count').clear();
     await this.page.locator('#head-count').fill(headCount);
   }
 
@@ -50,7 +47,6 @@ export class ReservePage extends BasePage {
   }
 
   public async fillUsername(username: string) {
-    await this.page.locator('#username').clear();
     await this.page.locator('#username').fill(username);
   }
 
@@ -67,7 +63,6 @@ export class ReservePage extends BasePage {
   }
 
   public async fillComment(comment: string) {
-    await this.page.locator('#comment').clear();
     await this.page.locator('#comment').fill(comment);
   }
 
