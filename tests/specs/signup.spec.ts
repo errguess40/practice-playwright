@@ -1,3 +1,4 @@
+// signup.spec.ts
 import { test, expect } from '../fixtures/pages.ts';
 import { SignupPage } from '../pages/SignupPage.ts';
 import * as messageData from '../testdata/messageData.json';
@@ -10,7 +11,7 @@ test.beforeEach(async ({ page, homePage }) => {
   await homePage.open();
   // 会員登録画面に遷移する
   await homePage.navigateToSignup();
-  await expect(page).toHaveURL(/signup.html/);
+  await expect(page).toHaveURL(/signup\.html/);
   signupPage = await SignupPage.initialize(page);
 });
 
@@ -24,12 +25,12 @@ test.describe('会員登録成功', () => {
     await signupPage.checkRankPremium();
     await signupPage.fillAddress(signupData.allFields.input.address);
     await signupPage.fillTel(signupData.allFields.input.tel);
-    await signupPage.selectGenderMale();
+    await signupPage.selectGender('male');
     await signupPage.fillBirthday(signupData.allFields.input.birthday);
     await signupPage.checkNotification();
     await signupPage.clickSubmitButton();
     // マイページが表示される
-    await expect(page).toHaveURL(/mypage.html/);
+    await expect(page).toHaveURL(/mypage\.html/);
     await expect(myPage.email).toContainText(signupData.allFields.expected.email);
     await expect(myPage.userName).toContainText(signupData.allFields.expected.userName);
     await expect(myPage.rank).toContainText(signupData.allFields.expected.rank);
@@ -49,12 +50,12 @@ test.describe('会員登録成功', () => {
     await signupPage.checkRankNormal();
     await signupPage.fillAddress(signupData.requiredOnly.input.address);
     await signupPage.fillTel(signupData.requiredOnly.input.tel);
-    await signupPage.selectGenderNotAnswered();
+    await signupPage.selectGender('notAnswered');
     await signupPage.fillBirthday(signupData.requiredOnly.input.birthday);
     // お知らせを受け取る はチェックしない（必須項目ではないため）
     await signupPage.clickSubmitButton();
     // マイページが表示される
-    await expect(page).toHaveURL(/mypage.html/);
+    await expect(page).toHaveURL(/mypage\.html/);
     await expect(myPage.email).toContainText(signupData.requiredOnly.expected.email);
     await expect(myPage.userName).toContainText(signupData.requiredOnly.expected.userName);
     await expect(myPage.rank).toContainText(signupData.requiredOnly.expected.rank);

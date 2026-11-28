@@ -2,6 +2,9 @@
 import { Page, Locator, expect } from '@playwright/test';
 import { BasePage } from './BasePage';
 
+// 確認のご連絡の選択肢（セレクトボックスのvalue）
+export type Contact = 'no' | 'email' | 'tel';
+
 export class ReservePage extends BasePage {
   public readonly dateMessage: Locator;
   public readonly termMessage: Locator;
@@ -23,17 +26,14 @@ export class ReservePage extends BasePage {
   }
 
   public async fillDate(date: string) {
-    await this.page.locator('#date').clear();
     await this.page.locator('#date').fill(date);
   }
 
   public async fillTerm(term: string) {
-    await this.page.locator('#term').clear();
     await this.page.locator('#term').fill(term);
   }
 
   public async fillHeadCount(headCount: string) {
-    await this.page.locator('#head-count').clear();
     await this.page.locator('#head-count').fill(headCount);
   }
 
@@ -50,24 +50,14 @@ export class ReservePage extends BasePage {
   }
 
   public async fillUsername(username: string) {
-    await this.page.locator('#username').clear();
     await this.page.locator('#username').fill(username);
   }
 
-  public async selectContactDecline() {
-    await this.page.locator('#contact').selectOption('no');
-  }
-
-  public async selectContactEmail() {
-    await this.page.locator('#contact').selectOption('email');
-  }
-
-  public async selectContactTel() {
-    await this.page.locator('#contact').selectOption('tel');
+  public async selectContact(contact: Contact) {
+    await this.page.locator('#contact').selectOption(contact);
   }
 
   public async fillComment(comment: string) {
-    await this.page.locator('#comment').clear();
     await this.page.locator('#comment').fill(comment);
   }
 

@@ -2,6 +2,16 @@
 import { Page, Locator } from '@playwright/test';
 import { BasePage } from './BasePage';
 
+// 性別の選択肢と、セレクトボックスのvalueの対応
+const GENDER_VALUES = {
+  notAnswered: '0',
+  male: '1',
+  female: '2',
+  others: '9',
+} as const;
+
+export type Gender = keyof typeof GENDER_VALUES;
+
 export class SignupPage extends BasePage {
   public readonly emailMessage: Locator;
   public readonly passwordMessage: Locator;
@@ -63,20 +73,8 @@ export class SignupPage extends BasePage {
     await this.page.locator('#tel').fill(tel);
   }
 
-  public async selectGenderNotAnswered() {
-    await this.page.locator('#gender').selectOption('0');
-  }
-
-  public async selectGenderMale() {
-    await this.page.locator('#gender').selectOption('1');
-  }
-
-  public async selectGenderFemale() {
-    await this.page.locator('#gender').selectOption('2');
-  }
-
-  public async selectGenderOthers() {
-    await this.page.locator('#gender').selectOption('9');
+  public async selectGender(gender: Gender) {
+    await this.page.locator('#gender').selectOption(GENDER_VALUES[gender]);
   }
 
   public async fillBirthday(birthday: string) {
