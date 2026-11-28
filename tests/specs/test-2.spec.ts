@@ -23,10 +23,6 @@ test.beforeEach(async ({ page }) => {
   await expect(page).toHaveURL(/index.html/);
 });
 
-test.afterEach(async ({ page }) => {
-  await page.close();
-});
-
 test('宿泊予約完了_プレミアムプラン', async ({ page }) => {
   // ログイン画面に遷移する
   await homePage.navigateToLogin();

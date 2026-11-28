@@ -28,7 +28,7 @@ export class MyPage extends BasePage {
     this.notification = page.locator('#notification');
   }
 
-  public async clicDeleteButton(){
+  public async clickDeleteButton(){
     await this.page.getByRole('button', { name: '退会する' }).click();
   }  
 }

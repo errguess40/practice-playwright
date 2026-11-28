@@ -4,6 +4,7 @@ import { HomePage } from '../pages/HomePage.ts';
 import { LoginPage } from '../pages/LoginPage.ts';
 import { MyPage } from '../pages/MyPage.ts';
 import * as userData from '../testdata/userData.json';
+import * as messageData from '../testdata/messageData.json';
 
 let homePage: HomePage;
 let loginPage: LoginPage;
@@ -19,10 +20,6 @@ test.beforeEach(async ({ page }) => {
   // ログイン画面に遷移する
   await homePage.navigateToLogin();
   await expect(page).toHaveURL(/login.html/);
-});
-
-test.afterEach(async ({ page }) => {
-  await page.close();
 });
 
 // 登録済みユーザ（テスト名の番号順）
@@ -50,20 +47,20 @@ test.describe('ログイン認証成功', () => {
 test.describe('ログイン認証失敗', () => {
   test('ログイン認証失敗_誤った認証情報', async ({ page }) => {
     // 誤った認証情報でログインボタンをクリックする
-    await loginPage.login(userData.user5.email, userData.user5.password);
+    await loginPage.login(userData.invalidUser.email, userData.invalidUser.password);
     // エラーメッセージを確認する
     await expect(loginPage.emailMessage).toBeVisible();
-    await expect(loginPage.emailMessage).toContainText('メールアドレスまたはパスワードが違います。');
+    await expect(loginPage.emailMessage).toContainText(messageData.invalidCredentials);
     await expect(loginPage.passwordMessage).toBeVisible();
-    await expect(loginPage.passwordMessage).toContainText('メールアドレスまたはパスワードが違います。');
+    await expect(loginPage.passwordMessage).toContainText(messageData.invalidCredentials);
   });
 
   test('ログイン認証失敗_メールアドレスのフォーマットエラー', async ({ page }) => {
-    // 認証情報を未入力でログインボタンをクリックする
-    await loginPage.login(userData.user6.email, userData.user6.password);
+    // フォーマットが不正なメールアドレスでログインボタンをクリックする
+    await loginPage.login(userData.invalidEmailFormatUser.email, userData.invalidEmailFormatUser.password);
     // エラーメッセージを確認する
     await expect(loginPage.emailMessage).toBeVisible();
-    await expect(loginPage.emailMessage).toContainText('メールアドレスを入力してください。');
+    await expect(loginPage.emailMessage).toContainText(messageData.invalidEmail);
   });
 
   test('ログイン認証失敗_認証情報が未入力', async ({ page }) => {
@@ -71,8 +68,8 @@ test.describe('ログイン認証失敗', () => {
     await loginPage.login('', '');
     // エラーメッセージを確認する
     await expect(loginPage.emailMessage).toBeVisible();
-    await expect(loginPage.emailMessage).toContainText('このフィールドを入力してください。');
+    await expect(loginPage.emailMessage).toContainText(messageData.required);
     await expect(loginPage.passwordMessage).toBeVisible();
-    await expect(loginPage.passwordMessage).toContainText('このフィールドを入力してください。');
+    await expect(loginPage.passwordMessage).toContainText(messageData.required);
   });
 });

@@ -21,10 +21,6 @@ test.beforeEach(async ({ page }) => {
   await expect(page).toHaveURL(/index.html/);
 });
 
-test.afterEach(async ({ page }) => {
-  await page.close();
-});
-
 test.describe('宿泊プラン一覧の確認', () => {
   test('宿泊プラン一覧_未ログイン', async ({ page }) => {
     // 宿泊プラン一覧画面に遷移する
