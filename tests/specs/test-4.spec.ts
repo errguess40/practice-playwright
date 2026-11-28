@@ -13,13 +13,13 @@ test.beforeEach(async ({ page }) => {
   homePage = await HomePage.initialize(page);
   loginPage = await LoginPage.initialize(page);
   myPage = await MyPage.initialize(page);
-  signupPage = await SignupPage.initialize(page);
   // ホーム画面に遷移する
   await page.goto('https://hotel-example-site.takeyaqa.dev/ja/index.html');
   await expect(page).toHaveURL(/index.html/);
   // 会員登録画面に遷移する
   await homePage.navigateToSignup();
   await expect(page).toHaveURL(/signup.html/);
+  signupPage = await SignupPage.initialize(page);
 });
 
 test.afterEach(async ({ page }) => {

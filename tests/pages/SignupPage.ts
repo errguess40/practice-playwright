@@ -5,6 +5,13 @@ import { BasePage } from './BasePage';
 export class SignupPage extends BasePage {
 
   public static async initialize(page: Page): Promise<SignupPage> {
+    // 会員登録フォームの submit イベント（入力チェック）が登録されるまで待つ
+    // 登録前に送信するとフォームが novalidate のため入力チェックなしで送信されてしまう
+    await page.waitForFunction(() => {
+      const $ = (window as any).jQuery;
+      const form = document.getElementById('signup-form');
+      return !!($ && form && $._data(form, 'events')?.submit);
+    });
     return new SignupPage(page);
   }
 
