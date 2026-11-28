@@ -22,10 +22,6 @@ test.beforeEach(async ({ page }) => {
   await expect(page).toHaveURL(/login.html/);
 });
 
-test.afterEach(async ({ page }) => {
-  await page.close();
-});
-
 // 登録済みユーザ（テスト名の番号順）
 const registeredUsers = [userData.user1, userData.user2, userData.user3, userData.user4];
 

@@ -25,10 +25,6 @@ test.beforeEach(async ({ page }) => {
   await expect(page).toHaveURL(/plans.html/);
 });
 
-test.afterEach(async ({ page }) => {
-  await page.close();
-});
-
 test.describe('宿泊予約エラー', () => {
   test('宿泊予約エラー_必須項目が未入力', async ({ page }) => {
     // 宿泊プランを選択して予約フォームに遷移する

@@ -23,10 +23,6 @@ test.beforeEach(async ({ page }) => {
   signupPage = await SignupPage.initialize(page);
 });
 
-test.afterEach(async ({ page }) => {
-  await page.close();
-});
-
 test.describe('会員登録成功', () => {
   test('会員登録成功_全項目入力', async ({ page }) => {
     // 会員登録する
